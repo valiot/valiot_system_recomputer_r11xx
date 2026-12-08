@@ -12,6 +12,13 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.0.4-valiot.2
+
+* Enabled USB-to-Ethernet adapter drivers as kernel modules: `cdc_ether`,
+  `cdc_ncm`, `asix` (AX88772/AX88178) and `ax88179_178a` (AX88179). Before,
+  adapters such as the ASIX AX88772E were detected on USB but no network
+  interface was created.
+
 ## v2.0.4-valiot.1
 
 Rebased onto nerves_system_rpi4 v2.0.4 (Erlang/OTP 28, Linux 6.12, Buildroot
