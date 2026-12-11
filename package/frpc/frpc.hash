@@ -1,0 +1,4 @@
+# From https://github.com/fatedier/frp/releases/download/v0.72.1/frp_sha256_checksums.txt
+sha256  3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d  frp_0.72.1_linux_arm64.tar.gz
+# Locally computed
+sha256  c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08  LICENSE
