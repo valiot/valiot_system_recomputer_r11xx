@@ -1,6 +1,6 @@
 config BR2_PACKAGE_FRPC
     bool "frpc"
     help
-      A FRP client for ARM's (precompilated).
+      frp client (prebuilt arm64 binary).
 
       https://github.com/fatedier/frp

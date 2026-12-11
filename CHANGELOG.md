@@ -12,6 +12,19 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.1.0-valiot.2
+
+The remote-access clients were more than a year and a half old. This updates
+them to their latest releases and makes Buildroot check what it downloads.
+
+* `cloudflared` 2025.2.1 -> 2026.12.0. `proxy-dns` no longer exists
+  (removed in 2026.2.0); `tunnel run` is unchanged.
+* `frpc` 0.61.2 -> 0.72.1. frp asks to upgrade `frps` before `frpc` and
+  supports each minor release until nine newer ones exist; the default wire
+  protocol is still v1, so an older `frps` keeps working.
+* Both packages now have a `.hash` file with the publisher's SHA-256, so a
+  changed or corrupted download fails the build.
+
 ## v2.1.0-valiot.1
 
 The firmware that targets this system (Edge Dynamics Firmware) needs Erlang/OTP
