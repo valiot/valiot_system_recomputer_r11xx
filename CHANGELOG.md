@@ -12,6 +12,25 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.1.0-valiot.1
+
+The firmware that targets this system (Edge Dynamics Firmware) needs Erlang/OTP
+29.2, and Nerves requires the host OTP major to match the OTP inside the system.
+v2.0.4-valiot.2 shipped OTP 28.5, so this release moves the base forward and
+keeps every Valiot change of v2.0.4-valiot.2 (reComputer overlays, USB-Ethernet
+modules, `tryboot` rollback, Valiot package set).
+
+* `nerves_system_br` 1.33.9 -> 1.36.1 (Buildroot 2025.11 -> 2026.11)
+* Erlang/OTP 28.5 -> 29.2, selected explicitly with `BR2_PACKAGE_ERLANG_29=y`
+* Nerves toolchain 13.2.0 (GCC 13, kernel headers 5.4) -> 15.3.0 (GCC 15,
+  kernel headers 6.0), the same one `nerves_system_rpi4` uses with
+  `nerves_system_br` 1.36.1
+* Host Elixir requirement raised to `~> 1.19`
+* Dropped `BR2_PACKAGE_PIGPIO` and `BR2_PACKAGE_RPI_USERLAND`: Buildroot 2026.11
+  removed both (legacy options fail the build), and nothing in this system uses
+  them. `nerves_system_rpi4` dropped them too.
+* The Linux kernel stays on the Raspberry Pi 6.12 branch (`stable_20250916`)
+
 ## v2.0.4-valiot.2
 
 * Enabled USB-to-Ethernet adapter drivers as kernel modules: `cdc_ether`,
