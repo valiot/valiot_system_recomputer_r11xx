@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Valiot
+# SPDX-License-Identifier: CC0-1.0
+# Where Copilot's pull request reviews run: on GitHub's runners. The organization sends them to our
+# own, which refuse public repositories, so here they never started.
+name: Copilot review setup
+
+# Copilot reads this file by itself, from the default branch. These runs only check that it works.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/copilot-code-review.yml
+
+jobs:
+  # Copilot only looks for a job with this name.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
